@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pergunta para Rafaela</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden; /* Evita barras de rolagem quando o botão foge */
+        }
+
+        #container {
+            background-color: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            height: 60px; /* Espaço reservado para os botões */
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-sim {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #btn-sim:hover {
+            transform: scale(1.1);
+            background-color: #218838;
+        }
+
+        #btn-nao {
+            background-color: #dc3545;
+            color: white;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>Rafaela, você ama o José?</h1>
+        <div class="buttons">
+            <button id="btn-sim" onclick="aceitar()">SIM</button>
+            <button id="btn-nao" onmouseover="fugir()" onclick="fugir()">NÃO</button>
+        </div>
+    </div>
+
+    <script>
+        function aceitar() {
+            // Coloque aqui o link do seu vídeo do YouTube
+            window.location.href = "https://youtu.be/nYunsiWHydE?si=eP6wSn-GMfX2myLd";
+        }
+
+        function fugir() {
+            const btnNao = document.getElementById('btn-nao');
+            
+            // Define a largura e altura da janela
+            const larguraJanela = window.innerWidth;
+            const alturaJanela = window.innerHeight;
+
+            // Gera posições aleatórias, mas mantendo o botão dentro da tela visível
+            const maxX = larguraJanela - btnNao.offsetWidth - 20;
+            const maxY = alturaJanela - btnNao.offsetHeight - 20;
+
+            const novoX = Math.floor(Math.random() * maxX);
+            const novoY = Math.floor(Math.random() * maxY);
+
+            // Torna o botão fixo para ele poder "voar" por cima de tudo
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = novoX + 'px';
+            btnNao.style.top = novoY + 'px';
+        }
+    </script>
+
+</body>
+</html>
